@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Guia bonito e responsivo sobre calopsitas: curiosidades, alimentação, cuidados e comportamento." />
+  <title>Calopsita 🪶 | Guia de cuidados e curiosidades</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap');
+
+    :root {
+      --yellow: #f6c84c;
+      --yellow-soft: #fff3c9;
+      --orange: #f28c45;
+      --cream: #fffaf0;
+      --green: #355c4d;
+      --green-dark: #203c33;
+      --text: #26342f;
+      --muted: #65746f;
+      --white: #ffffff;
+      --border: rgba(53, 92, 77, 0.13);
+      --shadow: 0 18px 45px rgba(33, 55, 48, 0.12);
+      --radius: 26px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 250, 240, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(53, 92, 77, 0.08);
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--yellow);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      transform: rotate(-4deg);
+    }
+
+    .menu {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .menu a {
+      transition: .2s ease;
+    }
+
+    .menu a:hover {
+      color: var(--green);
+    }
+
+    .nav-button {
+      padding: 11px 18px;
+      background: var(--green);
+      color: var(--white) !important;
+      border-radius: 999px;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 80px 0 90px;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: var(--yellow-soft);
+      filter: blur(2px);
+      top: -150px;
+      right: -100px;
+      z-index: -1;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 70px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: var(--yellow-soft);
+      color: #7d5a00;
+      font-size: .82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 20px;
+    }
+
+    h1, h2 {
+      font-family: "Playfair Display", serif;
+      color: var(--green-dark);
+      line-height: 1.05;
+    }
+
+    h1 {
+      font-size: clamp(3.1rem, 7vw, 6.2rem);
+      letter-spacing: -.045em;
+      max-width: 740px;
+    }
+
+    h1 span {
+      color: var(--orange);
+    }
+
+    .hero-text {
+      max-width: 610px;
+      margin-top: 24px;
+      font-size: 1.12rem;
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      transition: .25s ease;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: var(--white);
+      box-shadow: 0 10px 24px rgba(53, 92, 77, .22);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.65);
+      color: var(--green-dark);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-visual {
+      position: relative;
+      padding: 18px 18px 38px 38px;
+    }
+
+    .hero-image {
+      height: 570px;
+      object-fit: cover;
+      border-radius: 42px 42px 140px 42px;
+      box-shadow: var(--shadow);
+    }
+
+    .floating-card {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 240px;
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.94);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,.75);
+      backdrop-filter: blur(12px);
+    }
+
+    .floating-card strong {
+      display: block;
+      color: var(--green-dark);
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .floating-card p {
+      font-size: .9rem;
+      color: var(--muted);
+    }
+
+    /* STATS */
+    .stats {
+      margin-top: -30px;
+      padding-bottom: 90px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: 0 12px 35px rgba(33,55,48,.07);
+      overflow: hidden;
+    }
+
+    .stat {
+      padding: 28px 24px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+
+    .stat:last-child {
+      border-right: none;
+    }
+
+    .stat strong {
+      font-family: "Playfair Display", serif;
+      display: block;
+      font-size: 1.85rem;
+      line-height: 1;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+
+    .stat span {
+      font-size: .88rem;
+      color: var(--muted);
+    }
+
+    /* GENERAL */
+    section {
+      padding: 90px 0;
+    }
+
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 42px;
+    }
+
+    .section-heading.center {
+      text-align: center;
+      margin-inline: auto;
+      margin-bottom: 52px;
+    }
+
+    h2 {
+      font-size: clamp(2.3rem, 5vw, 4rem);
+      letter-spacing: -.03em;
+      margin-bottom: 16px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    /* CARDS */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      padding: 28px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: .25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
+
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 17px;
+      display: grid;
+      place-items: center;
+      background: var(--yellow-soft);
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      color: var(--green-dark);
+      margin-bottom: 9px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    /* ABOUT */
+    .about {
+      background: var(--green-dark);
+      color: var(--white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: .92fr 1.08fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .about-image {
+      min-height: 540px;
+      object-fit: cover;
+      border-radius: 120px 32px 32px 32px;
+    }
+
+    .about h2 {
+      color: var(--white);
+    }
+
+    .about p {
+      color: rgba(255,255,255,.72);
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .check {
+      flex: 0 0 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--green-dark);
+      background: var(--yellow);
+      font-weight: 900;
+    }
+
+    .feature strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .feature span {
+      color: rgba(255,255,255,.67);
+      font-size: .93rem;
+    }
+
+    /* FOOD */
+    .food-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .food-card {
+      min-height: 320px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      border-radius: 30px;
+      overflow: hidden;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      color: white;
+    }
+
+    .food-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 34, 27, .88), rgba(15, 34, 27, .06));
+    }
+
+    .food-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .food-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .food-card p {
+      color: rgba(255,255,255,.8);
+      max-width: 480px;
+    }
+
+    .food-safe {
+      background-image:
+        linear-gradient(rgba(0,0,0,.01),rgba(0,0,0,.01)),
+        url('https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1200&q=85');
+    }
+
+    .food-avoid {
+      background-image:
+        linear-gradient(rgba(0,0,0,.01),rgba(0,0,0,.01)),
+        url('https://images.unsplash.com/photo-1606787366850-de6330128bfc?auto=format&fit=crop&w=1200&q=85');
+    }
+
+    /* GALLERY */
+    .gallery {
+      background: #f2f4e9;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr .8fr;
+      grid-template-rows: 250px 250px;
+      gap: 18px;
+    }
+
+    .gallery-grid img {
+      height: 100%;
+      object-fit: cover;
+      border-radius: 24px;
+    }
+
+    .gallery-grid img:first-child {
+      grid-row: 1 / 3;
+    }
+
+    .gallery-grid img:nth-child(4) {
+      grid-column: 2 / 4;
+    }
+
+    /* CTA */
+    .cta-box {
+      background: var(--yellow);
+      padding: 62px;
+      border-radius: 38px;
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap: 30px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box::after {
+      content: "♪";
+      position: absolute;
+      right: 4%;
+      top: -48px;
+      font-family: "Playfair Display", serif;
+      font-size: 14rem;
+      line-height: 1;
+      color: rgba(255,255,255,.22);
+      transform: rotate(10deg);
+    }
+
+    .cta-box h2 {
+      max-width: 720px;
+      margin: 0;
+    }
+
+    .cta-box p {
+      margin-top: 15px;
+      max-width: 680px;
+      color: rgba(38,52,47,.72);
+    }
+
+    .cta-action {
+      display: flex;
+      justify-content: flex-end;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 25px;
+      align-items: center;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .menu {
+        display: none;
+      }
+
+      .hero-grid,
+      .about-grid,
+      .cta-box {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 55px;
+      }
+
+      .hero-grid {
+        gap: 42px;
+      }
+
+      .hero-image {
+        height: 500px;
+      }
+
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stat:nth-child(2) {
+        border-right: none;
+      }
+
+      .stat:nth-child(-n+2) {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .cta-action {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        width: min(100% - 28px, 1160px);
+      }
+
+      nav {
+        min-height: 68px;
+      }
+
+      .hero {
+        padding: 42px 0 70px;
+      }
+
+      h1 {
+        font-size: clamp(3rem, 15vw, 4.5rem);
+      }
+
+      .hero-text {
+        font-size: 1rem;
+      }
+
+      .hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .hero-visual {
+        padding: 10px 8px 46px 18px;
+      }
+
+      .hero-image {
+        height: 430px;
+        border-radius: 30px 30px 95px 30px;
+      }
+
+      .floating-card {
+        width: 210px;
+        padding: 15px;
+      }
+
+      section {
+        padding: 68px 0;
+      }
+
+      .cards,
+      .food-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .stat {
+        padding: 22px 14px;
+      }
+
+      .about-grid {
+        gap: 38px;
+      }
+
+      .about-image {
+        min-height: 420px;
+        border-radius: 76px 24px 24px 24px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 260px 200px 200px;
+      }
+
+      .gallery-grid img:first-child {
+        grid-column: 1 / 3;
+        grid-row: 1;
+      }
+
+      .gallery-grid img:nth-child(4) {
+        grid-column: 1 / 3;
+      }
+
+      .cta-box {
+        padding: 38px 26px;
+        border-radius: 28px;
+      }
+
+      .footer-grid {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a class="logo" href="#inicio">
+          <span class="logo-icon">🪶</span>
+          <span>Calopsita</span>
+        </a>
+
+        <ul class="menu">
+          <li><a href="#curiosidades">Curiosidades</a></li>
+          <li><a href="#cuidados">Cuidados</a></li>
+          <li><a href="#alimentacao">Alimentação</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a class="nav-button" href="#guia">Guia rápido</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">🐦 Pequenas aves, grandes personalidades</span>
+
+          <h1>O mundo encantador das <span>calopsitas.</span></h1>
+
+          <p class="hero-text">
+            Inteligentes, carinhosas e cheias de personalidade, as calopsitas conquistam
+            a casa com assobios, topetes expressivos e uma curiosidade que parece não ter fim.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#cuidados">Conheça os cuidados ↓</a>
+            <a class="btn btn-secondary" href="#galeria">Ver galeria</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img
+            class="hero-image"
+            src="https://unsplash.com/photos/oIX3CSpXPug/download?force=true&w=1200"
+            alt="Calopsita em destaque"
+          />
+
+          <div class="floating-card">
+            <strong>Você sabia?</strong>
+            <p>O topete ajuda a demonstrar humor, curiosidade, alerta e relaxamento.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat">
+            <strong>15–25</strong>
+            <span>anos de expectativa de vida</span>
+          </div>
+          <div class="stat">
+            <strong>80–120g</strong>
+            <span>peso médio de um adulto</span>
+          </div>
+          <div class="stat">
+            <strong>30 cm</strong>
+            <span>aproximadamente com a cauda</span>
+          </div>
+          <div class="stat">
+            <strong>Austrália</strong>
+            <span>região de origem da espécie</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="curiosidades">
+      <div class="container">
+        <div class="section-heading center">
+          <span class="eyebrow">Curiosidades</span>
+          <h2>Muito além de um rostinho bonito.</h2>
+          <p>
+            Calopsitas são aves sociáveis e observadoras. Com convivência, rotina e estímulos
+            adequados, criam vínculos fortes com as pessoas ao redor.
+          </p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon">🎵</div>
+            <h3>Adoram assobiar</h3>
+            <p>
+              Muitas aprendem melodias, sons da casa e sequências de assobios por repetição.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🧠</div>
+            <h3>São muito inteligentes</h3>
+            <p>
+              Reconhecem rotinas, pessoas e conseguem aprender comandos simples com reforço positivo.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">💛</div>
+            <h3>Criam vínculos fortes</h3>
+            <p>
+              Gostam de companhia e podem buscar contato, carinho e interação com seus tutores.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">👀</div>
+            <h3>O topete comunica</h3>
+            <p>
+              A posição das penas da cabeça é uma pista importante sobre atenção, medo ou relaxamento.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🌤️</div>
+            <h3>Precisam de rotina</h3>
+            <p>
+              Horários consistentes de sono, alimentação e interação ajudam a reduzir estresse.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🧩</div>
+            <h3>Gostam de desafios</h3>
+            <p>
+              Brinquedos seguros, forrageio e atividades de enriquecimento deixam o dia mais interessante.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="cuidados">
+      <div class="container about-grid">
+        <div>
+          <img
+            class="about-image"
+            src="https://unsplash.com/photos/EA0BMEBoWXo/download?force=true&w=1200"
+            alt="Calopsita pousada em um galho"
+          />
+        </div>
+
+        <div>
+          <span class="eyebrow">Cuidados essenciais</span>
+          <h2>Uma vida saudável começa com bons hábitos.</h2>
+          <p>
+            Ter uma calopsita é um compromisso de longo prazo. Além de alimentação adequada,
+            ela precisa de segurança, espaço, sono de qualidade e acompanhamento veterinário.
+          </p>
+
+          <div class="feature-list">
+            <div class="feature">
+              <span class="check">✓</span>
+              <div>
+                <strong>Ambiente seguro e espaçoso</strong>
+                <span>Gaiola adequada, poleiros variados e períodos supervisionados fora dela.</span>
+              </div>
+            </div>
+
+            <div class="feature">
+              <span class="check">✓</span>
+              <div>
+                <strong>Água sempre limpa</strong>
+                <span>Troque diariamente e higienize os recipientes com frequência.</span>
+              </div>
+            </div>
+
+            <div class="feature">
+              <span class="check">✓</span>
+              <div>
+                <strong>Sono e tranquilidade</strong>
+                <span>Uma rotina com noites calmas ajuda no bem-estar e no comportamento.</span>
+              </div>
+            </div>
+
+            <div class="feature">
+              <span class="check">✓</span>
+              <div>
+                <strong>Veterinário especializado em aves</strong>
+                <span>Acompanhamento preventivo é importante mesmo quando a ave parece saudável.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="alimentacao">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Alimentação</span>
+          <h2>O que pode ir para o comedouro?</h2>
+          <p>
+            A dieta deve ser variada e ajustada com orientação profissional. Ração extrusada de
+            qualidade costuma servir como base, complementada de forma adequada.
+          </p>
+        </div>
+
+        <div class="food-grid">
+          <article class="food-card food-safe">
+            <h3>🥕 Opções para uma dieta variada</h3>
+            <p>
+              Verduras, legumes e algumas frutas podem complementar a alimentação em quantidades adequadas.
+            </p>
+          </article>
+
+          <article class="food-card food-avoid">
+            <h3>⚠️ Cuidado com alimentos inadequados</h3>
+            <p>
+              Chocolate, álcool, cafeína, abacate e alimentos muito salgados ou açucarados devem ser evitados.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery" id="galeria">
+      <div class="container">
+        <div class="section-heading center">
+          <span class="eyebrow">Galeria</span>
+          <h2>Impossível não se apaixonar.</h2>
+          <p>Topetes, bochechas coloridas e muita personalidade em cada expressão.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <img src="https://unsplash.com/photos/q0RKNtNUFs8/download?force=true&w=1100" alt="Calopsita amarela em close" />
+          <img src="https://unsplash.com/photos/SA0Dhb5hinI/download?force=true&w=900" alt="Calopsita com bochechas laranja" />
+          <img src="https://unsplash.com/photos/1xlfpS-cn_s/download?force=true&w=900" alt="Calopsita clara" />
+          <img src="https://unsplash.com/photos/-K5FkGCKtq8/download?force=true&w=1200" alt="Calopsita branca e amarela" />
+        </div>
+      </div>
+    </section>
+
+    <section id="guia">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>Uma calopsita feliz precisa de atenção todos os dias.</h2>
+            <p>
+              Observe o comportamento da sua ave, respeite seu espaço e procure orientação de
+              um veterinário de animais silvestres ou aves sempre que notar mudanças.
+            </p>
+          </div>
+
+          <div class="cta-action">
+            <a class="btn btn-primary" href="#inicio">Voltar ao início ↑</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="logo">
+        <span class="logo-icon">🪶</span>
+        <span>Calopsita</span>
+      </div>
+      <p>Feito com carinho para quem ama aves. 💛</p>
+    </div>
+  </footer>
+</body>
+</html>

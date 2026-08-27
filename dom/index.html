@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script defer>
+        function modificah1() {
+            var nome = document.querySelector("#nome")
+            var h1 = document.querySelector("h1")
+            h1.innerHTML = nome.value
+            var getulio = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ44pDtCV19k6Fv1hV8pWOgS6CVmDlMv5qSlC2RWbXvqg&s"
+            var imagem = document.querySelector("#imagem")
+            imagem.setAttribute("src", getulio)
+        }
+
+    </script>
+</head>
+
+<body>
+    <h1>Um texto legal</h1>
+    <h2>OIOIOIOI</h2>
+    <p>Calopsitas são legais</p>
+    <p>Eu amo historia</p>
+    <div></div>
+
+    <img src="" id="imagem" alt="">
+
+    <p>Digite seu nome</p>
+
+    <input type="text" id="nome" name="nome">
+
+    <button onclick="modificah1()">Clique Aqui</button>
+</body>
+
+</html>
+
+// var h1 = document.querySelector("h1")
+// if(h1.innerHTML == "Um texto legal"){
+// h1.innerHTML = "Gosto de historia"
+// h1.style.color = "blue"
+// }
+// else{
+// h1.innerHTML = "Um texto legal"
+// h1.style.color = "black"
+// }
+
+// var novo = document.createElement('h3')
+// novo.innerHTML = 'Novo Elemento'
+
+//var div = document.querySelector("body")
+div.style.backgroundColor = "blue"

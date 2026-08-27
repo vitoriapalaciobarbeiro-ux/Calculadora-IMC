@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/estilo.css">
+    <title>Document</title>
+    <script>
+    function calcularimc(){
+        var nome = document.querySelector("#nome")
+        var peso = Number(document.querySelector("#peso").value)
+        var altura = Number(document.querySelector("#altura").value)
+
+        var calculo = peso / (altura * altura)
+
+
+        if(calculo < 18.5){
+            alert(nome + "Você está abaixo do peso!")
+            var peso_baixo = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9JURUIZUJo5-gj5x8dBmZASphHz0tpC82WbfccxJQKn362TCZbZa0oR0&s=10"
+            var baixo_peso = document.querySelector("#imagem")
+            imagem.setAttribute("src", peso_baixo)
+        }
+        else if(calculo > 18.5 && calculo < 24.9){
+            alert(nome + "Você está com o peso adequado!")
+            var adequado_peso = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSu0R9cqA7ioqLgfcMt0pwcQd6ZYEeToKQ0E_DPEMCmQ&s=10"
+            var peso_adequado = document.querySelector("#imagem")
+            imagem.setAttribute("src", adequado_peso)
+        }
+        else{
+            alert(nome + "Você está acima do peso")
+            var peso_acima = "https://www.acessepiaui.com.br/images/noticias/10321/percaabarriga.jpg"
+            var acima_peso = document.querySelector("#imagem")
+            imagem.setAttribute("src", peso_acima)
+
+        }
+    }
+    </script>
+</head>
+<body>
+    <h1>Calculadora</h1>
+      <div class="campos">
+    <p>Digite seu nome</p>
+     <input type="text" name = "nome" id="nome">
+     <p>Digite seu peso</p>
+     <input type="text" name = "peso" id="peso">
+     <p>Digite sua altura</p>
+     <input type="text" name = "altura" id="altura">
+     <button onclick="calcularimc()">Gerar Resultado</button>
+      </div>
+      <img src="" alt="" id="imagem">
+    </section>
+</body>
+</html>
